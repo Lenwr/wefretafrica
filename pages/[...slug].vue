@@ -10,7 +10,7 @@ const cameroonMaritimeRates = [
   ['Canapé 2 places', '450 €'], ['Canapé 3 places', '550 €'], ['Canapé 4 places', '700 €'], ['Canapé d’angle 5 à 7 places à partir de', '900 €'], ['Fauteuil de salon', '250 €'],
   ['Cantine 80 / 90 / 100 / 110 cm', '140 / 160 / 180 / 200 €'], ['Cartons / sacs / colis', '850 € / m³'], ['Chaise à partir de', '40 €'],
   ['Congélateur jusqu’à 250 L', '300 €'], ['Congélateur 251 à 500 L', '450 €'], ['Congélateur + de 500 L', '550 €'], ['Cuisinière de +4 foyers', '190 €'], ['Cuisinière de -4 foyers', '150 €'],
-  ['Frigidaire de chambre', '150 €'], ['Frigidaire 140 à 190 cm', '290 à 400 €'], ['Frigidaire américain', '600 €'], ['Fût bleu 220 L', '220 €'], ['Fût noir 250 L', '250 €'],
+  ['Frigidaire de chambre', '150 €'], ['Frigidaire 140 à 190 cm', '290 à 400 €'], ['Frigidaire américain', '600 €'], ['Fût bleu 220 L', '240 €'], ['Fût noir 250 L', '270 €'],
   ['Groupe électrogène à partir de', '350 €'], ['Lave-linge / sèche-linge 6–10 kg', '200 €'], ['Lave-linge + de 10 kg', 'Sur devis'], ['Matelas 1 place', '80 €'], ['Matelas 2 places', '150 € occasion · 200 € neuf'],
   ['Moteur de véhicules', 'Sur devis'], ['Micro-ondes standard', '45 €'], ['Télévisions 80 à 150 cm', '150 à 350 €'], ['Télévision 75”', '500 €'], ['Télévision 85”', '700 €'], ['Vélo enfant', '50 €'], ['Vélo adulte', '80 €']
 ]
