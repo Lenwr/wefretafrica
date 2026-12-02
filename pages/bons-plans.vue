@@ -2,22 +2,24 @@
 usePageSeo('Électroménager d’occasion pas cher | WefretAfrica', 'Découvrez nos bons plans électroménager d’occasion. Visite et test sur rendez-vous, achat pour la France ou expédition vers l’Afrique.')
 
 const products = [
-  { ref: 'BP-001', name: 'Réfrigérateur américain Bosch', price: 160, image: '/bons-plans/bosch-americain.jpg', category: 'Réfrigérateur' },
-  { ref: 'BP-002', name: 'Réfrigérateur combiné LG', price: 110, image: '/bons-plans/lg-refrigerateur.jpg', category: 'Réfrigérateur' },
-  { ref: 'BP-003', name: 'Réfrigérateur combiné Gorenje', price: 60, image: '/bons-plans/gorenje-refrigerateur.jpg', category: 'Réfrigérateur' },
-  { ref: 'BP-004', name: 'Réfrigérateur combiné Hotpoint Ariston', price: 90, image: '/bons-plans/hotpoint-refrigerateur.jpg', category: 'Réfrigérateur' },
-  { ref: 'BP-005', name: 'Réfrigérateur noir', price: 90, image: '/bons-plans/refrigerateur-noir.jpg', category: 'Réfrigérateur' },
-  { ref: 'BP-006', name: 'Sèche-linge Beko', price: 80, image: '/bons-plans/beko-seche-linge.jpg', category: 'Lavage' },
-  { ref: 'BP-007', name: 'Four encastrable Siemens', price: 60, image: '/bons-plans/siemens-four.jpg', category: 'Cuisson' },
-  { ref: 'BP-008', name: 'Micro-ondes Samsung', price: 30, image: '/bons-plans/samsung-micro-ondes.jpg', category: 'Cuisson' },
-  { ref: 'BP-009', name: 'Micro-ondes grill Daewoo', price: 30, image: '/bons-plans/daewoo-micro-ondes.jpg', category: 'Cuisson' },
-  { ref: 'BP-010', name: 'Lave-linge Samsung', price: 80, image: '/bons-plans/samsung-lave-linge.jpg', category: 'Lavage' }
+  { ref: 'BP-001', name: 'Réfrigérateur américain Bosch', price: 160, images: ['/bons-plans/bosch-americain.jpg'], category: 'Réfrigérateur' },
+  { ref: 'BP-002', name: 'Réfrigérateur combiné LG', price: 110, images: ['/bons-plans/lg-refrigerateur-exterieur.jpg', '/bons-plans/lg-refrigerateur.jpg'], category: 'Réfrigérateur' },
+  { ref: 'BP-003', name: 'Réfrigérateur combiné Gorenje', price: 60, images: ['/bons-plans/gorenje-refrigerateur.jpg', '/bons-plans/gorenje-refrigerateur-interieur.jpg'], category: 'Réfrigérateur' },
+  { ref: 'BP-004', name: 'Réfrigérateur combiné Hotpoint Ariston', price: 90, images: ['/bons-plans/hotpoint-refrigerateur.jpg', '/bons-plans/hotpoint-refrigerateur-interieur.jpg'], category: 'Réfrigérateur' },
+  { ref: 'BP-005', name: 'Réfrigérateur noir', price: 90, images: ['/bons-plans/refrigerateur-noir.jpg', '/bons-plans/refrigerateur-noir-interieur-1.jpg', '/bons-plans/refrigerateur-noir-interieur-2.jpg'], category: 'Réfrigérateur' },
+  { ref: 'BP-006', name: 'Sèche-linge Beko', price: 80, images: ['/bons-plans/beko-seche-linge.jpg'], category: 'Lavage' },
+  { ref: 'BP-007', name: 'Four encastrable Siemens', price: 60, images: ['/bons-plans/siemens-four.jpg', '/bons-plans/siemens-four-detail.jpg'], category: 'Cuisson' },
+  { ref: 'BP-008', name: 'Micro-ondes Samsung', price: 30, images: ['/bons-plans/samsung-micro-ondes.jpg'], category: 'Cuisson' },
+  { ref: 'BP-009', name: 'Micro-ondes grill Daewoo', price: 30, images: ['/bons-plans/daewoo-micro-ondes.jpg'], category: 'Cuisson' },
+  { ref: 'BP-010', name: 'Lave-linge Samsung', price: 80, images: ['/bons-plans/samsung-lave-linge.jpg'], category: 'Lavage' }
 ]
 
 const selectedProduct = ref<typeof products[number] | null>(null)
+const selectedImageIndex = ref(0)
 
-const openImage = (product: typeof products[number]) => {
+const openImage = (product: typeof products[number], index = 0) => {
   selectedProduct.value = product
+  selectedImageIndex.value = index
   if (import.meta.client) document.body.style.overflow = 'hidden'
 }
 
@@ -28,6 +30,18 @@ const closeImage = () => {
 
 const handleKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') closeImage()
+  if (event.key === 'ArrowLeft') previousImage()
+  if (event.key === 'ArrowRight') nextImage()
+}
+
+const previousImage = () => {
+  if (!selectedProduct.value) return
+  selectedImageIndex.value = (selectedImageIndex.value - 1 + selectedProduct.value.images.length) % selectedProduct.value.images.length
+}
+
+const nextImage = () => {
+  if (!selectedProduct.value) return
+  selectedImageIndex.value = (selectedImageIndex.value + 1) % selectedProduct.value.images.length
 }
 
 onMounted(() => document.addEventListener('keydown', handleKeydown))
@@ -51,7 +65,7 @@ useHead({
       name: 'Bons plans électroménager WefretAfrica',
       itemListElement: products.map((product, index) => ({
         '@type': 'ListItem', position: index + 1,
-        item: { '@type': 'Product', name: product.name, image: `https://www.wefretafrica.com${product.image}`, sku: product.ref, itemCondition: 'https://schema.org/UsedCondition', offers: { '@type': 'Offer', price: product.price, priceCurrency: 'EUR', availability: 'https://schema.org/LimitedAvailability' } }
+        item: { '@type': 'Product', name: product.name, image: product.images.map(image => `https://www.wefretafrica.com${image}`), sku: product.ref, itemCondition: 'https://schema.org/UsedCondition', offers: { '@type': 'Offer', price: product.price, priceCurrency: 'EUR', availability: 'https://schema.org/LimitedAvailability' } }
       }))
     })
   }]
@@ -87,7 +101,7 @@ useHead({
       </div>
       <div class="product-grid">
         <article v-for="product in products" :key="product.ref" class="product-card">
-          <button class="product-image" type="button" :aria-label="`Agrandir la photo de ${product.name}`" @click="openImage(product)"><img :src="product.image" :alt="`${product.name} d’occasion`" loading="lazy" decoding="async"><span>Occasion</span><b class="image-zoom-hint" aria-hidden="true">＋ Agrandir</b></button>
+          <button class="product-image" type="button" :aria-label="`Voir les photos de ${product.name}`" @click="openImage(product)"><img :src="product.images[0]" :alt="`${product.name} d’occasion`" loading="lazy" decoding="async"><span>Occasion</span><small v-if="product.images.length > 1" class="photo-count">▧ {{ product.images.length }} photos</small><b class="image-zoom-hint" aria-hidden="true">＋ Agrandir</b></button>
           <div class="product-content">
             <div class="product-meta"><span>{{ product.category }}</span><small>{{ product.ref }}</small></div>
             <h2>{{ product.name }}</h2>
@@ -108,8 +122,12 @@ useHead({
       <div v-if="selectedProduct" class="product-lightbox" role="dialog" aria-modal="true" :aria-label="`Photo agrandie de ${selectedProduct.name}`" @click.self="closeImage">
         <button class="lightbox-close" type="button" aria-label="Fermer la photo" @click="closeImage">×</button>
         <figure>
-          <img :src="selectedProduct.image" :alt="`${selectedProduct.name} d’occasion en grand format`">
-          <figcaption><span>{{ selectedProduct.name }}</span><strong>{{ selectedProduct.price }} €</strong></figcaption>
+          <div class="lightbox-image-wrap">
+            <img :src="selectedProduct.images[selectedImageIndex]" :alt="`${selectedProduct.name}, photo ${selectedImageIndex + 1} sur ${selectedProduct.images.length}`">
+            <template v-if="selectedProduct.images.length > 1"><button class="lightbox-arrow previous" type="button" aria-label="Photo précédente" @click="previousImage">‹</button><button class="lightbox-arrow next" type="button" aria-label="Photo suivante" @click="nextImage">›</button></template>
+          </div>
+          <div v-if="selectedProduct.images.length > 1" class="lightbox-thumbnails"><button v-for="(image, index) in selectedProduct.images" :key="image" type="button" :class="{ active: selectedImageIndex === index }" :aria-label="`Afficher la photo ${index + 1}`" @click="selectedImageIndex = index"><img :src="image" alt=""></button></div>
+          <figcaption><span>{{ selectedProduct.name }} <small v-if="selectedProduct.images.length > 1">{{ selectedImageIndex + 1 }} / {{ selectedProduct.images.length }}</small></span><strong>{{ selectedProduct.price }} €</strong></figcaption>
         </figure>
       </div>
     </Teleport>
