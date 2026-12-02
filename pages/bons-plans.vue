@@ -14,6 +14,28 @@ const products = [
   { ref: 'BP-010', name: 'Lave-linge Samsung', price: 80, image: '/bons-plans/samsung-lave-linge.jpg', category: 'Lavage' }
 ]
 
+const selectedProduct = ref<typeof products[number] | null>(null)
+
+const openImage = (product: typeof products[number]) => {
+  selectedProduct.value = product
+  if (import.meta.client) document.body.style.overflow = 'hidden'
+}
+
+const closeImage = () => {
+  selectedProduct.value = null
+  if (import.meta.client) document.body.style.overflow = ''
+}
+
+const handleKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') closeImage()
+}
+
+onMounted(() => document.addEventListener('keydown', handleKeydown))
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', handleKeydown)
+  document.body.style.overflow = ''
+})
+
 const whatsappLink = (product: typeof products[number]) => {
   const message = `Bonjour, je suis intéressé(e) par ${product.name} (${product.ref}) à ${product.price} €. Est-il toujours disponible ? Je souhaite le voir/tester ou connaître les possibilités d'expédition.`
   return `https://wa.me/33676492528?text=${encodeURIComponent(message)}`
@@ -65,7 +87,7 @@ useHead({
       </div>
       <div class="product-grid">
         <article v-for="product in products" :key="product.ref" class="product-card">
-          <div class="product-image"><img :src="product.image" :alt="`${product.name} d’occasion`" loading="lazy" decoding="async"><span>Occasion</span></div>
+          <button class="product-image" type="button" :aria-label="`Agrandir la photo de ${product.name}`" @click="openImage(product)"><img :src="product.image" :alt="`${product.name} d’occasion`" loading="lazy" decoding="async"><span>Occasion</span><b class="image-zoom-hint" aria-hidden="true">＋ Agrandir</b></button>
           <div class="product-content">
             <div class="product-meta"><span>{{ product.category }}</span><small>{{ product.ref }}</small></div>
             <h2>{{ product.name }}</h2>
@@ -82,6 +104,15 @@ useHead({
       <div><p class="kicker">Un appareil vous plaît ?</p><h2>Réservez votre visite <em>avant qu’il ne parte.</em></h2><p>Envoyez-nous la référence du produit. Nous vous confirmerons sa disponibilité et le rendez-vous.</p></div>
       <a class="btn" href="https://wa.me/33676492528?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20appareils%20d%27occasion." target="_blank" rel="noopener">Écrire sur WhatsApp →</a>
     </section>
+    <Teleport to="body">
+      <div v-if="selectedProduct" class="product-lightbox" role="dialog" aria-modal="true" :aria-label="`Photo agrandie de ${selectedProduct.name}`" @click.self="closeImage">
+        <button class="lightbox-close" type="button" aria-label="Fermer la photo" @click="closeImage">×</button>
+        <figure>
+          <img :src="selectedProduct.image" :alt="`${selectedProduct.name} d’occasion en grand format`">
+          <figcaption><span>{{ selectedProduct.name }}</span><strong>{{ selectedProduct.price }} €</strong></figcaption>
+        </figure>
+      </div>
+    </Teleport>
     <SiteFooter />
   </main>
 </template>
