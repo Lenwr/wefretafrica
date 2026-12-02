@@ -29,6 +29,7 @@ const destinationLink = (destination: typeof destinations[number]) => destinatio
         <div class="actions"><NuxtLink class="btn" to="/tarifs-delais">Voir les tarifs & délais</NuxtLink>
           <NuxtLink class="btn ghost" to="/tarifs-delais#calculateur-tarifs">Calculer mon tarif</NuxtLink>
         </div>
+        <NuxtLink class="hero-deals-link" to="/bons-plans"><span>Nouveau</span> Électroménager d’occasion dès 30 € <b>Voir les bons plans →</b></NuxtLink>
         <div class="trust">✓ Tarifs immédiats　 ✓ Délais annoncés　 ✓ Accompagnement humain</div>
       </div>
     </section>
@@ -37,6 +38,19 @@ const destinationLink = (destination: typeof destinations[number]) => destinatio
       <article><small>✈ Aérien Bénin</small><strong>15 €/kg</strong><span>5 jours · dépôt 48 h avant</span></article>
       <article><small>▰ Maritime Togo</small><strong>100 €/carton</strong><span>Environ 1 mois</span></article>
       <article><small>▰ Maritime Bénin</small><strong>150 €/carton</strong><span>Environ 1 mois et demi à 2 mois</span></article>
+    </section>
+    <section class="home-deals">
+      <div class="home-deals-copy">
+        <p class="kicker">Nouveau · Bons plans</p>
+        <h2>Équipez-vous à <em>petit prix.</em></h2>
+        <p>Réfrigérateurs, appareils de cuisson et de lavage d’occasion. Venez voir et tester votre choix sur rendez-vous, pour l’utiliser en France ou l’envoyer en Afrique.</p>
+        <NuxtLink class="btn" to="/bons-plans">Découvrir les appareils →</NuxtLink>
+      </div>
+      <div class="home-deals-products">
+        <article><img src="/bons-plans/bosch-americain.jpg" alt="Réfrigérateur américain Bosch d’occasion" loading="lazy"><div><b>Réfrigérateur Bosch</b><strong>160 €</strong></div></article>
+        <article><img src="/bons-plans/siemens-four.jpg" alt="Four Siemens d’occasion" loading="lazy"><div><b>Four Siemens</b><strong>60 €</strong></div></article>
+        <article><img src="/bons-plans/samsung-micro-ondes.jpg" alt="Micro-ondes Samsung d’occasion" loading="lazy"><div><b>Micro-ondes Samsung</b><strong>30 €</strong></div></article>
+      </div>
     </section>
     <section class="packaging-guide">
       <div>
